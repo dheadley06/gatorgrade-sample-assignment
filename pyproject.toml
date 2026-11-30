@@ -1,0 +1,15 @@
+[project]
+name = "gatorgrade-sample-assignment"
+version = "0.1.0"
+description = "A sample assignment for manually testing GatorGrade"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
