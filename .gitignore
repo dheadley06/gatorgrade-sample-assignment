@@ -1,0 +1,18 @@
+# python bytecode and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# virtual environments
+.venv/
+venv/
+
+# reports written by running gatorgrade with --report FILE
+insights.json
+insights.md
+
+# editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
