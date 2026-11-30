@@ -20,15 +20,14 @@ def divide(first: float, second: float) -> float:
 
 def multiply(first: float, second: float) -> float:
     """Return the product of two numbers."""
-    # TODO: return the product of first and second instead of zero
-    return 0
+    return first * second
 
 
 def average(numbers: list[float]) -> float:
     """Return the average of a list of numbers."""
-    # TODO: return the average of the numbers, raising a ValueError
-    # when the list is empty, instead of always returning zero
-    return 0
+    if not numbers:
+        raise ValueError("Cannot average an empty list.")
+    return sum(numbers) / len(numbers)
 
 
 def main() -> None:
