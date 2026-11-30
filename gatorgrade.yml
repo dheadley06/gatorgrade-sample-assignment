@@ -7,33 +7,34 @@ setup: |
   options:
     count: 5
 - description: Run the calculator program without errors
-  command: uv run --quiet python src/calculator.py
+  command: uv run --quiet python assignment/src/calculator.py
   weight: 1
-- src:
-  - calculator.py:
-    - description: Complete all TODOs in the calculator program
-      check: MatchFileFragment
-      weight: 2
-      options:
-        fragment: TODO
-        count: 0
-        exact: true
-    - description: Use at least one if statement in the calculator program
-      check: MatchFileRegex
-      weight: 1
-      options:
-        regex: "if .*?:"
-        count: 1
-        exact: false
-    - description: Pass all calculator test cases
-      command: uv run --quiet pytest -q --tb=no
-      weight: 3
-- docs:
-  - reflection.md:
-    - description: Complete all TODOs in the reflection
-      check: MatchFileFragment
-      weight: 1
-      options:
-        fragment: TODO
-        count: 0
-        exact: true
+- assignment:
+  - src:
+    - calculator.py:
+      - description: Complete all TODOs in the calculator program
+        check: MatchFileFragment
+        weight: 2
+        options:
+          fragment: TODO
+          count: 0
+          exact: true
+      - description: Use at least one if statement in the calculator program
+        check: MatchFileRegex
+        weight: 1
+        options:
+          regex: "if .*?:"
+          count: 1
+          exact: false
+      - description: Pass all calculator test cases
+        command: uv run --quiet pytest -q --tb=no
+        weight: 3
+  - docs:
+    - reflection.md:
+      - description: Complete all TODOs in the reflection
+        check: MatchFileFragment
+        weight: 1
+        options:
+          fragment: TODO
+          count: 0
+          exact: true
