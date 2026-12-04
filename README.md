@@ -1,67 +1,78 @@
 # gatorgrade-sample-assignment
 
-<!--
-Note: replace every comment in this file with real content.
-
-Explain that this repository is a manual testing fixture for GatorGrade
-developers, not real course material. Link to GatorGrade:
-https://github.com/GatorEducator/gatorgrade
--->
+This repository is a manual testing fixture for
+[GatorGrade](https://github.com/GatorEducator/gatorgrade) developers.
+Any material found in this repository is for testing purposes only.
 
 ## Repository Layout
 
-<!--
-Explain the two halves of the repository:
+### Assignment
 
-- assignment/ holds what a student works on: src/calculator.py,
-  tests/test_calculator.py, and docs/reflection.md.
-- The root holds the tooling and developer docs: gatorgrade.yml,
-  pyproject.toml, uv.lock, and docs/.
+`Assignment/` holds all of the test files GatorGrade can be run on. They
+represent files that a student may work on. This includes two Python files,
+`src/calculator.py` and `tests/test_calculator.py`, and a Markdown file:
+`docs/reflection.md`.
 
-Note that gatorgrade.yml must stay at the root. GatorGrader's CountCommits
-check only finds the .git folder in the directory where gatorgrade runs, so
-running from a subfolder reports 0 commits.
--->
+### Root
+
+The root holds the tooling and developer docs. This includes `gatorgrade.yml`,
+`pyproject.toml`, `uv.lock`, and `docs/`.
+
+`Docs/` contains `CONTRIBUTING.md` which acts as documentation for upkeep of
+this repository, as well as `expected-output.md`, an explanation for the
+expected output when GatorGrade is run on the test files in `assignment/`.
+
+For GatorGrader's CountCommits check to work correctly, the `gatorgrade.yml`
+must stay at the root. This is because the check only finds the .git folder
+in the directory where gatorgrade runs, so running from a subfolder reports 0
+commits.
+
 
 ## Prerequisites
 
-<!--
-List Python 3.11 or later, uv, and git. GatorGrade itself runs through uvx,
-so it does not need to be installed separately.
--->
+- Python 3.11 or later
+- UV
+- Git
+
+You will need the above prerequisites to run GatorGrade on this repository's
+files. You do not need to install GatorGrade separately as it runs through uvx.
 
 ## How to Use This Repository
 
 ### Mode 1: Quick Testing
 
-<!--
-For developers checking a GatorGrade change. Cover:
+To test, first fully clone the repository. Then, run GatorGrade from the root
+of the repository with one of two ways:
 
-- Make a full clone, not a shallow one (no --depth 1).
-- Run the released tool from the repository root: uvx gatorgrade
-- Run a local GatorGrade checkout from the repository root:
-  uv run --project <path-to-gatorgrade> gatorgrade
-- Edit files freely to try different results, but never push those edits
-  to main. Main must stay in its documented "some pass, some fail" state.
-- Use git checkout solution to see every check pass.
--->
+- Run the released version of the tool: `uvx gatorgrade`
+- Run a local GatorGrade checkout:
+`uv run --project <path-to-gatorgrade> gatorgrade`
+
+You can edit files as you wish to test different results, but be sure not to
+push any of these edits. Only push to this repository if you are contributing
+to the project. Main must stay in its documented "some pass, some fail" state
+for stronger testing. For a branch that passes all checks, use `git checkout
+solution` to see every check pass.
 
 ### Mode 2: Student Experience Testing
 
-<!--
-For testing what a student sees. Cover:
+For testing what a student sees, click "Use this template" on Github. This will
+create a new repository with a single commit, like Github Classroom does. This
+is useful for testing CountCommits, as the commits to this repository will not
+be counted. Clone the template repository and run Gatorgrade on it to see
+CountCommits fail until four more commits are made, reaching the goal of five
+commits.
 
-- Click "Use this template" on GitHub, which creates a new repository with
-  a single commit, the same way GitHub Classroom does.
-- Running gatorgrade there fails CountCommits (1 of 5 commits) until four
-  more commits are made.
--->
+### Mode 3: Shallow Clone
+
+You can also clone this repository by using `run git clone --depth 1`. Then, run
+GatorGrade as usual. This too can be used to test CountCommits failing
+as it will only detect the one commit from the shallow clone rather than the
+number of commits in the full repository.
 
 ## Checks
 
-<!--
-Turn this into a table with the columns Check, Type, Weight, main, and
-solution:
+Checks included in the `gatorgrade.yml` file:
 
 | Check | Type | Weight | main | solution |
 | Have at least 5 commits | CountCommits | 1 | pass | pass |
@@ -73,12 +84,8 @@ solution:
 
 Totals: main scores 3/6 checks and 3/9 points. Solution scores 6/6 checks
 and 9/9 points. Explain why each failing check fails on main.
--->
 
 ## Known Caveats
-
-<!--
-Cover each of these:
 
 - CountCommits depends on git history, not file contents. It fails on
   shallow clones (1 commit), ZIP downloads (0 commits), fresh template
@@ -91,13 +98,11 @@ Cover each of these:
   unfinished, because the placeholder happens to return 0.
 - On Windows, piping gatorgrade output (to a file or another command) can
   crash with a UnicodeEncodeError. Set PYTHONIOENCODING=utf-8 to avoid it.
--->
 
 ## Further Documentation
 
-<!--
-Link to docs/expected-output.md and docs/CONTRIBUTING.md.
--->
+- [Expected output](https://github.com/GatorEducator/gatorgrade-sample-assignment/blob/main/docs/expected-output.md)
+- [Contributing](https://github.com/GatorEducator/gatorgrade-sample-assignment/blob/main/docs/CONTRIBUTING.md)
 
 ## Possible Later Features
 
@@ -110,7 +115,6 @@ follow-up issue once it exists.
 
 ## License
 
-<!--
-State that the repository uses the GNU GPL v3, the same license as
-GatorGrade, and link to LICENSE.
--->
+The repository uses the GNU GPL v3, the same
+[license](https://github.com/GatorEducator/gatorgrade/blob/main/LICENSE)
+as GatorGrade.
